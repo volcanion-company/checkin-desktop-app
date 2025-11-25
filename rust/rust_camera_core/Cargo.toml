@@ -1,0 +1,18 @@
+[package]
+name = "rust_camera_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rust_camera_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { workspace = true }
+opencv = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+crossbeam-channel = "0.5"
+parking_lot = "0.12"

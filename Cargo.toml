@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "rust/rust_face_detector",
+    "rust/rust_camera_core",
+    "rust/rust_scheduler",
+]
+resolver = "2"
+
+[workspace.dependencies]
+pyo3 = { version = "0.20", features = ["extension-module"] }
+tokio = { version = "1.35", features = ["full"] }
+rayon = "1.8"
+opencv = { version = "0.89", features = ["clang-runtime"] }
+anyhow = "1.0"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

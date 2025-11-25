@@ -1,0 +1,15 @@
+[package]
+name = "rust_scheduler"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "rust_scheduler"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+parking_lot = "0.12"
+dashmap = "5.5"

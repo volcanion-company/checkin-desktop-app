@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "checkin-desktop-app"
+version = "1.0.0"
+description = "Cross-platform desktop check-in application with face recognition"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Volcanion Company", email = "dev@volcanion.com"}
+]
+keywords = ["face-recognition", "checkin", "desktop-app", "rust", "python"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Rust",
+]
+
+dependencies = [
+    "PySide6>=6.6.0",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    "websocket-client>=1.6.0",
+    "Pillow>=10.0.0",
+    "loguru>=0.7.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.7.0",
+    "ruff>=0.0.282",
+    "mypy>=1.4.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+checkin-app = "app.main:main"
+
+[tool.maturin]
+python-source = "."
+module-name = "checkin_desktop_app._rust"
+bindings = "pyo3"
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=app --cov-report=html --cov-report=term"

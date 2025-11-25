@@ -1,0 +1,19 @@
+# Core dependencies
+PySide6>=6.6.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+requests>=2.31.0
+websocket-client>=1.6.0
+Pillow>=10.0.0
+loguru>=0.7.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Development dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.7.0
+ruff>=0.0.282
+mypy>=1.4.0
+pyinstaller>=6.0.0
+maturin>=1.0,<2.0

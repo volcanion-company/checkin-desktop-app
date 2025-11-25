@@ -1,0 +1,68 @@
+{
+  "app": {
+    "name": "Check-in Desktop App",
+    "version": "1.0.0",
+    "log_level": "INFO",
+    "log_file": "logs/app.log",
+    "max_log_size_mb": 10,
+    "max_log_files": 5
+  },
+  "camera": {
+    "device_id": 0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "auto_focus": true,
+    "min_brightness": 50,
+    "min_sharpness": 30
+  },
+  "face_detection": {
+    "model_path": "models/haarcascade_frontalface_default.xml",
+    "eye_cascade_path": "models/haarcascade_eye.xml",
+    "min_face_size": [80, 80],
+    "scale_factor": 1.1,
+    "min_neighbors": 5,
+    "head_pose_threshold": 25,
+    "confidence_threshold": 0.7,
+    "detection_interval_ms": 100
+  },
+  "checkin": {
+    "capture_delay_ms": 500,
+    "max_capture_delay_ms": 2000,
+    "cooldown_seconds": 5,
+    "debounce_duration_ms": 500,
+    "max_faces_per_frame": 3,
+    "enable_auto_capture": true
+  },
+  "server": {
+    "base_url": "https://api.example.com",
+    "api_endpoint": "/api/face/identify",
+    "websocket_url": "wss://api.example.com/ws/checkin",
+    "timeout_seconds": 10,
+    "retry_attempts": 3,
+    "retry_backoff_seconds": 2,
+    "enable_ssl_verify": true
+  },
+  "offline": {
+    "enable_offline_mode": true,
+    "queue_max_size": 100,
+    "queue_storage_path": "data/offline_queue.db",
+    "retry_interval_seconds": 30,
+    "max_retry_attempts": 5
+  },
+  "ui": {
+    "window_width": 1200,
+    "window_height": 800,
+    "theme": "light",
+    "show_debug_overlay": false,
+    "show_fps_counter": true,
+    "preview_width": 640,
+    "preview_height": 480
+  },
+  "performance": {
+    "enable_gpu": false,
+    "max_frame_queue_size": 10,
+    "worker_threads": 2,
+    "enable_frame_skip": true
+  }
+}
